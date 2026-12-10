@@ -1,6 +1,7 @@
-# 发版：推 v* 标签（v 加上 package.toml 里的 version，例如 v0.1.0）时，照 Miyu 官方的打包模板查清单、打成 .miyu，
+# 发版：推 v* 标签（v 加上 git-coauthor/package.toml 里的 version，例如 v0.1.0）时，照 Miyu 官方的打包模板查清单、打成 .miyu，
 # 传进这个标签的 Release。在 Actions 页手动跑（workflow_dispatch）只打包、放进这一趟的产物，不发版，可以用来先试一下。
-# 用这个模板只要改下面 with 里的两处：package 和 folder。模板的其余写法见 https://github.com/miyu-agent/packages
+# 这个包带本机程序，所以照清单的 targets 一种系统打一个 .miyu：先编 bin/miyu-git-coauthor，再把包文件夹摆进 dist/git-coauthor。
+# 模板的其余写法见 https://github.com/miyu-agent/packages
 name: release
 on:
   push:
@@ -8,9 +9,33 @@ on:
   workflow_dispatch:
 jobs:
   pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-x86_64
+          - os: macos-latest
+            target: macos-aarch64
+          - os: windows-latest
+            target: windows-x86_64
     uses: miyu-agent/packages/.github/workflows/pack.yml@main
     permissions:
       contents: write
     with:
-      package: my-package   # 改这里：包的编号，打进 .miyu 的文件夹就叫这个名字
-      folder: my-package    # 改这里：包文件夹在仓库里的位置，照模板的做法和编号同名
+      package: git-coauthor   # 包的编号，打进 .miyu 的文件夹就叫这个名字
+      folder: dist/git-coauthor
+      target: ${{ matrix.target }}
+      runs-on: ${{ matrix.os }}
+      build: |
+        set -euo pipefail
+        rustup toolchain install
+        cargo build --release --locked
+        exe=""
+        if [ "$RUNNER_OS" = Windows ]; then exe=.exe; fi
+        rm -rf dist/git-coauthor && mkdir -p dist/git-coauthor/bin
+        cp git-coauthor/package.toml LICENSE dist/git-coauthor/
+        cp "target/release/miyu-git-coauthor$exe" dist/git-coauthor/bin/
+        for need in package.toml LICENSE "bin/miyu-git-coauthor$exe"; do
+          [ -f "dist/git-coauthor/$need" ] || { echo "包里少了 git-coauthor/$need"; exit 1; }
+        done

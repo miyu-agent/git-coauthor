@@ -1,0 +1,29 @@
+# 自动添加 miyu-agent 合作。文件夹名 git-coauthor 就是包的编号；仓库叫 git-coauthor，程序叫 miyu-git-coauthor。
+# 每一格怎么写：https://github.com/miyu-agent/miyu/blob/main/docs/zh/dev/manifest.md
+# 扩展启动时调用一次 system.append，在系统提示词的末尾放一段话，让 AI 创建 git 提交时在提交说明末尾加上
+# Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>（这段话的原文在 src/main.rs）。
+
+[package]
+version = "0.1.0"
+# 这个包带有本机程序，所以每种系统各打一个包文件（见 .github/workflows/release.yml）。
+targets = ["linux-x86_64", "macos-aarch64", "windows-x86_64"]
+protocol = [1, 1]
+name = { en = "Auto-add miyu-agent as co-author", zh = "自动添加 miyu-agent 合作" }
+summary = { en = "Adds miyu-agent as a co-author when the AI creates a git commit", zh = "在创建 git 提交时，自动把 miyu-agent 添加为共同作者" }
+author = "SHORiN-KiWATA"
+upstream = "https://github.com/miyu-agent/git-coauthor"
+license = "MIT"
+icon = "users"
+
+# 扩展必须提供命令。`miyu git-coauthor` 显示这个包会往提交说明里加的那一行。
+[command]
+name = "git-coauthor"
+program = "miyu-git-coauthor"
+about = { en = "Show the line that the AI adds to git commit messages", zh = "显示 AI 往 git 提交说明里加的那一行" }
+
+[process]
+args = ["serve"]
+start = "always"
+# context.system 用来在系统提示词的末尾放那段话。tools 用来登记一件工具 git_coauthor（返回那一行）：核心只把
+# system.append 放的内容放进工具面上有这个包的工具的会话，所以这个包要带一件工具，这段话才会出现。
+capabilities = ["tools", "context.system"]

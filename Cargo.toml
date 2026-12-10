@@ -1,0 +1,26 @@
+[package]
+name = "miyu-git-coauthor"
+description = "Miyu 的软件包「自动添加 miyu-agent 合作」：在系统提示词末尾放一段话，让 AI 创建 git 提交时把 miyu-agent 添加为共同作者"
+# 和 git-coauthor/package.toml 的 version 一样（测试 manifest_version_matches 核对）。
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+# 不依赖任何第三方 crate：协议是一行一条的 JSON-RPC，这个扩展只认几个字段，src/json.rs 手写的那一点就够了。
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

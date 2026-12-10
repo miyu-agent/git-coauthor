@@ -1,4 +1,5 @@
 *.miyu
 dist/
+/target
 __pycache__/
 /.worktrees/

@@ -1,0 +1,2 @@
+# 所有文本文件一律 LF：Windows 检出时不改换行（同 miyu-deepseek-tools）。
+* text=auto eol=lf
