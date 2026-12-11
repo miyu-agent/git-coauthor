@@ -32,11 +32,11 @@ fn says_hello_then_provides_and_appends_once() {
     assert!(lines[1].starts_with(r#"{"jsonrpc":"2.0","id":"provide","method":"provide","params":{"tools":[{"name":"git_coauthor","#));
     assert_eq!(
         lines[2],
-        r#"{"jsonrpc":"2.0","id":"append","method":"system.append","params":{"content":"When you create a git commit, end the commit message with this trailer, separated from the body by a blank line:\nCo-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>"}}"#
+        r#"{"jsonrpc":"2.0","id":"append","method":"system.append","params":{"content":"When you create a git commit, end the commit message with this trailer, separated from the body by a blank line:\nCo-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>"}}"#
     );
     assert_eq!(
         lines[3],
-        r#"{"jsonrpc":"2.0","id":7,"result":{"blocks":[{"type":"text","text":"Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>"}]}}"#
+        r#"{"jsonrpc":"2.0","id":7,"result":{"blocks":[{"type":"text","text":"Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>"}]}}"#
     );
     assert_eq!(
         lines[4],

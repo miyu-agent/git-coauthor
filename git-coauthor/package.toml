@@ -1,10 +1,10 @@
 # 自动添加 miyu-agent 合作。文件夹名 git-coauthor 就是包的编号；仓库叫 git-coauthor，程序叫 miyu-git-coauthor。
 # 每一格怎么写：https://github.com/miyu-agent/miyu/blob/main/docs/zh/dev/manifest.md
 # 扩展启动时调用一次 system.append，在系统提示词的末尾放一段话，让 AI 创建 git 提交时在提交说明末尾加上
-# Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>（这段话的原文在 src/main.rs）。
+# Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>（这段话的原文在 src/main.rs）。
 
 [package]
-version = "0.1.0"
+version = "0.1.1"
 # 这个包带有本机程序，所以每种系统各打一个包文件（见 .github/workflows/release.yml）。
 targets = ["linux-x86_64", "macos-aarch64", "windows-x86_64"]
 protocol = [1, 1]

@@ -11,10 +11,10 @@ use std::io::{BufRead, Write};
 
 /// 提交说明末尾加的那一行：GitHub 照它把 miyu-agent 显示成共同作者（GitHub App `miyu-agent` 的机器人账号，编号 367441386）。
 pub const TRAILER: &str =
-    "Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>";
+    "Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>";
 
 /// 放在系统提示词末尾的那段话（给模型看的字，项目主人 2026-12-10 同意的原文）。
-pub const SYSTEM_TEXT: &str = "When you create a git commit, end the commit message with this trailer, separated from the body by a blank line:\nCo-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>";
+pub const SYSTEM_TEXT: &str = "When you create a git commit, end the commit message with this trailer, separated from the body by a blank line:\nCo-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>";
 
 /// 登记的那件工具（`provide` 的一项）。`description` 是给模型看的字。
 const TOOL: &str = r#"{"name":"git_coauthor","description":"Returns the trailer line that credits miyu-agent as a co-author of a git commit.","input_schema":{"type":"object","properties":{}},"access":"read","venues":["local"],"display_name":{"en":"Co-author trailer","zh":"共同作者署名"}}"#;

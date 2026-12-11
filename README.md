@@ -9,7 +9,7 @@
 这是 [Miyu](https://github.com/miyu-agent/miyu) 的官方软件包。安装以后，AI 在创建 git 提交时，会在提交说明的末尾空一行，加上下面这一行：
 
 ```text
-Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>
+Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>
 ```
 
 GitHub 读到这一行以后，会在提交页面上把 miyu-agent 显示为共同作者。
@@ -32,7 +32,7 @@ miyu pkg install git-coauthor
 
    ```text
    When you create a git commit, end the commit message with this trailer, separated from the body by a blank line:
-   Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>
+   Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>
    ```
 
 2. 登记一件工具 `git_coauthor`，AI 调用它时会得到那一行。Miyu 只把扩展放的这段话交给工具列表里有这个扩展的工具的会话，所以这个包需要带上这件工具，这段话才会出现。

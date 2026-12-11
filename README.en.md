@@ -9,7 +9,7 @@
 This is an official package for [Miyu](https://github.com/miyu-agent/miyu). Once it is installed, the AI ends the message of every git commit it creates with a blank line followed by this line:
 
 ```text
-Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>
+Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>
 ```
 
 When GitHub reads this line, it shows miyu-agent as a co-author on the commit page.
@@ -32,7 +32,7 @@ This package is an extension that keeps running. After the Miyu core starts it, 
 
    ```text
    When you create a git commit, end the commit message with this trailer, separated from the body by a blank line:
-   Co-authored-by: miyu-agent[bot] <367441386+miyu-agent[bot]@users.noreply.github.com>
+   Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>
    ```
 
 2. It registers a tool named `git_coauthor`, which returns that line when the AI calls it. Miyu only gives an extension's paragraph to sessions whose tool list includes one of that extension's tools, so the package needs this tool for the paragraph to appear.
