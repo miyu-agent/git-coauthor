@@ -4,7 +4,7 @@
 # Co-authored-by: miyu-agent <367441386+miyu-agent[bot]@users.noreply.github.com>（这段话的原文在 src/main.rs）。
 
 [package]
-version = "0.1.1"
+version = "0.1.2"
 # 这个包带有本机程序，所以每种系统各打一个包文件（见 .github/workflows/release.yml）。
 targets = ["linux-x86_64", "macos-aarch64", "windows-x86_64"]
 protocol = [1, 1]
