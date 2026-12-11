@@ -2,7 +2,7 @@
 name = "miyu-git-coauthor"
 description = "Miyu 的软件包「自动添加 miyu-agent 合作」：在系统提示词末尾放一段话，让 AI 创建 git 提交时把 miyu-agent 添加为共同作者"
 # 和 git-coauthor/package.toml 的 version 一样（测试 manifest_version_matches 核对）。
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.97"
 license = "MIT"
