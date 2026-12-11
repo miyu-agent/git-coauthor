@@ -14,6 +14,7 @@ author = "SHORiN-KiWATA"
 upstream = "https://github.com/miyu-agent/git-coauthor"
 license = "MIT"
 icon = "users"
+logo = "logo.png"
 
 # 扩展必须提供命令。`miyu git-coauthor` 显示这个包会往提交说明里加的那一行。
 [command]

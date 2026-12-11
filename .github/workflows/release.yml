@@ -34,8 +34,8 @@ jobs:
         exe=""
         if [ "$RUNNER_OS" = Windows ]; then exe=.exe; fi
         rm -rf dist/git-coauthor && mkdir -p dist/git-coauthor/bin
-        cp git-coauthor/package.toml LICENSE dist/git-coauthor/
+        cp git-coauthor/package.toml git-coauthor/logo.png LICENSE dist/git-coauthor/
         cp "target/release/miyu-git-coauthor$exe" dist/git-coauthor/bin/
-        for need in package.toml LICENSE "bin/miyu-git-coauthor$exe"; do
+        for need in package.toml logo.png LICENSE "bin/miyu-git-coauthor$exe"; do
           [ -f "dist/git-coauthor/$need" ] || { echo "包里少了 git-coauthor/$need"; exit 1; }
         done
